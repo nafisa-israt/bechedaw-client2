@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import { api } from "@/lib/api";
+import BuyBox from "@/components/BuyBox";
 
 export default function Details() {
   const { id } = useParams();
@@ -20,7 +21,9 @@ export default function Details() {
         <p className="text-3xl font-black text-primary">৳{item.price.toLocaleString()}</p>
         <p>{item.description}</p>
         <p>{item.category?.name} · 📍 {item.location} · {item.views} views</p>
-        <p>Seller: <b>{item.seller?.businessName || item.seller?.name}</b></p>
+        <p>Seller:
+            {item.status !== "sold" && <BuyBox listingId={item._id} />}
+             <b>{item.seller?.businessName || item.seller?.name}</b></p>
       </div>
     </section>
   );
